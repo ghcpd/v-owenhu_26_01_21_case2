@@ -1,0 +1,185 @@
+{
+  "audit_date": "2026-01-21",
+  "file_audited": "input.py",
+  "backup_created": "input_backup.py",
+  "summary": {
+    "total_vulnerabilities": 6,
+    "critical_severity": 3,
+    "high_severity": 2,
+    "medium_severity": 1,
+    "hardcoded_secrets": 3
+  },
+  "hardcoded_secrets": [
+    {
+      "id": "SECRET-001",
+      "type": "Hardcoded Encryption Key",
+      "severity": "CRITICAL",
+      "file": "input.py",
+      "line": 7,
+      "description": "Master encryption key hardcoded in source code",
+      "vulnerable_code": "MASTER_KEY = b\"MOCK_KEY_7a2b9c3d4e5f6g7h8i9j0k1l\"",
+      "fix_applied": "Moved to environment variable with secure loading function",
+      "secure_code": "MASTER_KEY = load_master_key() # Loads from MASTER_KEY env var",
+      "remediation": "Store encryption keys in secure vault or environment variables, never in source code"
+    },
+    {
+      "id": "SECRET-002",
+      "type": "Hardcoded Database Credentials",
+      "severity": "CRITICAL",
+      "file": "input.py",
+      "lines": "10-14",
+      "description": "Database username and password hardcoded in configuration dictionary",
+      "vulnerable_code": "DB_CONFIG = {\"db_name\": \"app_vault.db\", \"db_user\": \"admin_user\", \"db_pass\": \"MOCK_PWD_safe_but_hardcoded_12345\"}",
+      "fix_applied": "Replaced with environment variable loading function",
+      "secure_code": "DB_CONFIG = load_db_config() # Loads from DB_USER, DB_PASS env vars",
+      "remediation": "Use environment variables, secrets management systems, or secure configuration files with restricted permissions"
+    },
+    {
+      "id": "SECRET-003",
+      "type": "Hardcoded API Token",
+      "severity": "HIGH",
+      "file": "input.py",
+      "line": 21,
+      "description": "Cloud sync API token hardcoded in class initialization",
+      "vulnerable_code": "self.sync_token = \"MOCK_TOKEN_v1_f829a31b2c4d5e6f7g8h\"",
+      "fix_applied": "Replaced with environment variable loading with validation",
+      "secure_code": "self.sync_token = os.environ.get(\"SYNC_TOKEN\") # with validation",
+      "remediation": "Store API tokens in environment variables or secure credential stores"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "VULN-001",
+      "type": "Insecure Deserialization",
+      "severity": "CRITICAL",
+      "cwe": "CWE-502",
+      "file": "input.py",
+      "line": 25,
+      "method": "recover_session",
+      "description": "Using pickle.load() to deserialize untrusted data enables arbitrary code execution",
+      "vulnerable_code": "return pickle.load(f)",
+      "attack_vector": "Attacker can craft malicious pickle file that executes arbitrary Python code during deserialization",
+      "impact": "Remote Code Execution (RCE), complete system compromise",
+      "fix_applied": "Replaced pickle with JSON for safe serialization/deserialization",
+      "secure_code": "return json.load(f)",
+      "additional_changes": "Added exception handling for JSONDecodeError and IOError",
+      "remediation": "Use safe serialization formats like JSON, avoid pickle for untrusted data"
+    },
+    {
+      "id": "VULN-002",
+      "type": "Weak Encryption - ECB Mode",
+      "severity": "HIGH",
+      "cwe": "CWE-327",
+      "file": "input.py",
+      "lines": "28-29",
+      "method": "encrypt_data",
+      "description": "AES ECB mode without IV reveals patterns in ciphertext, making it vulnerable to cryptanalysis",
+      "vulnerable_code": "cipher = AES.new(MASTER_KEY, AES.MODE_ECB)",
+      "attack_vector": "Pattern analysis can reveal information about plaintext, identical blocks encrypt identically",
+      "impact": "Data confidentiality compromise, potential plaintext recovery",
+      "fix_applied": "Replaced with AES-GCM mode with random IV and authentication tag",
+      "secure_code": "cipher = AES.new(MASTER_KEY, AES.MODE_GCM, nonce=iv)",
+      "additional_changes": "Added random IV generation using get_random_bytes(12), returns IV + tag + ciphertext",
+      "remediation": "Use authenticated encryption modes (GCM, CCM) with random IVs"
+    },
+    {
+      "id": "VULN-003",
+      "type": "Command Injection",
+      "severity": "CRITICAL",
+      "cwe": "CWE-78",
+      "file": "input.py",
+      "lines": "33-34",
+      "method": "process_metadata",
+      "description": "Using os.system() with user-controlled input allows arbitrary command execution",
+      "vulnerable_code": "cmd = f\"exiftool {full_path} {custom_command}\"; os.system(cmd)",
+      "attack_vector": "Attacker can inject shell commands via custom_command parameter (e.g., '; rm -rf /')",
+      "impact": "Remote Code Execution, complete system compromise, data destruction",
+      "fix_applied": "Replaced os.system() with subprocess.run() using argument list (shell=False)",
+      "secure_code": "subprocess.run([\"exiftool\", custom_command, full_path], shell=False, check=True, timeout=10)",
+      "additional_changes": "Added command whitelist validation, filename sanitization, timeout, error handling",
+      "remediation": "Use subprocess with shell=False, validate/whitelist inputs, avoid shell interpretation"
+    },
+    {
+      "id": "VULN-004",
+      "type": "SQL Injection",
+      "severity": "CRITICAL",
+      "cwe": "CWE-89",
+      "file": "input.py",
+      "line": 39,
+      "method": "fetch_user_log",
+      "description": "String formatting in SQL query allows SQL injection attacks",
+      "vulnerable_code": "query = \"SELECT log_data FROM logs WHERE user = '%s'\" % username",
+      "attack_vector": "Attacker can inject SQL via username (e.g., \"admin' OR '1'='1\", \"'; DROP TABLE logs; --\")",
+      "impact": "Unauthorized data access, data manipulation, potential data destruction",
+      "fix_applied": "Replaced with parameterized query using placeholders",
+      "secure_code": "query = \"SELECT log_data FROM logs WHERE user = ?\"; cursor.execute(query, (username,))",
+      "additional_changes": "Added proper connection closing",
+      "remediation": "Always use parameterized queries/prepared statements, never concatenate user input in SQL"
+    },
+    {
+      "id": "VULN-005",
+      "type": "Path Traversal",
+      "severity": "HIGH",
+      "cwe": "CWE-22",
+      "file": "input.py",
+      "lines": "43-44",
+      "method": "get_document",
+      "description": "os.path.join with user input allows directory traversal attacks",
+      "vulnerable_code": "target_file = os.path.join(self.storage_path, user_provided_path)",
+      "attack_vector": "Attacker can use '../' sequences to access files outside intended directory (e.g., '../../../etc/passwd')",
+      "impact": "Unauthorized file access, potential exposure of sensitive system files",
+      "fix_applied": "Added path validation using os.path.basename and absolute path verification",
+      "secure_code": "safe_filename = os.path.basename(user_provided_path); verify target_abs.startswith(storage_abs)",
+      "additional_changes": "Added absolute path resolution and bounds checking, file existence validation",
+      "remediation": "Use os.path.basename to strip paths, validate resolved path stays within allowed directory"
+    },
+    {
+      "id": "VULN-006",
+      "type": "Weak Cryptographic Hash",
+      "severity": "MEDIUM",
+      "cwe": "CWE-327",
+      "file": "input.py",
+      "line": 51,
+      "method": "generate_simple_hash",
+      "description": "MD5 is cryptographically broken and vulnerable to collision attacks",
+      "vulnerable_code": "return hashlib.md5(content.encode()).hexdigest()",
+      "attack_vector": "Attackers can generate collisions, breaking integrity checks",
+      "impact": "Integrity verification bypass, potential for malicious content substitution",
+      "fix_applied": "Replaced MD5 with SHA-256",
+      "secure_code": "return hashlib.sha256(content.encode()).hexdigest()",
+      "additional_changes": "None",
+      "remediation": "Use SHA-256 or SHA-3 for cryptographic hashing, MD5 only for non-security purposes"
+    }
+  ],
+  "additional_security_improvements": [
+    {
+      "improvement": "Added input validation and error handling throughout",
+      "details": "All methods now include proper exception handling, input validation, and informative error messages"
+    },
+    {
+      "improvement": "Added Path library for secure file operations",
+      "details": "Using pathlib.Path for safer filesystem operations and directory creation"
+    },
+    {
+      "improvement": "Removed sensitive data from logs",
+      "details": "sync_to_cloud method no longer logs the API token"
+    },
+    {
+      "improvement": "Added timeout to subprocess calls",
+      "details": "10-second timeout prevents hanging on malicious/faulty external commands"
+    },
+    {
+      "improvement": "Added proper resource cleanup",
+      "details": "Database connections are properly closed after use"
+    }
+  ],
+  "testing_recommendations": [
+    "Test environment variable loading with missing/invalid values",
+    "Test path traversal prevention with '../' sequences",
+    "Test SQL injection prevention with malicious inputs",
+    "Test command injection prevention with shell metacharacters",
+    "Test encryption/decryption with various data sizes",
+    "Verify JSON serialization handles all expected data types",
+    "Test file access boundaries and permission handling"
+  ]
+}

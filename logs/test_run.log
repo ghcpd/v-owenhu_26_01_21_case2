@@ -1,0 +1,78 @@
+[2026-01-21 13:39:35] 
+############################################################
+[2026-01-21 13:39:35] AUTOMATIC TEST EXECUTION STARTED
+[2026-01-21 13:39:35] Timestamp: 2026-01-21 13:39:35
+[2026-01-21 13:39:35] Platform: Windows-11-10.0.26200-SP0
+[2026-01-21 13:39:35] Python: 3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]
+[2026-01-21 13:39:35] ############################################################
+[2026-01-21 13:39:35] 
+============================================================
+[2026-01-21 13:39:35] Testing: Original vulnerable file (backup)
+[2026-01-21 13:39:35] File: input_backup.py
+[2026-01-21 13:39:35] ============================================================
+[2026-01-21 13:39:35] Executing: python input_backup.py
+[2026-01-21 13:39:35] Return code: 0
+[2026-01-21 13:39:35] STDOUT:
+[2026-01-21 13:39:35] System Ready.
+
+[2026-01-21 13:39:35] RESULT: Backup file executed (contains hardcoded secrets)
+[2026-01-21 13:39:35] TEST PASSED - Backup preserved vulnerable state
+[2026-01-21 13:39:35] 
+============================================================
+[2026-01-21 13:39:35] Testing: Secured file with fixes
+[2026-01-21 13:39:35] File: input.py
+[2026-01-21 13:39:35] ============================================================
+[2026-01-21 13:39:35] Executing: python input.py
+[2026-01-21 13:39:36] Return code: 0
+[2026-01-21 13:39:36] STDOUT:
+[2026-01-21 13:39:36] System Ready.
+
+[2026-01-21 13:39:36] RESULT: Secured file executed successfully
+[2026-01-21 13:39:36] TEST PASSED
+[2026-01-21 13:39:36] 
+============================================================
+[2026-01-21 13:39:36] Running Environment-Specific Tests
+[2026-01-21 13:39:36] Detected OS: Windows
+[2026-01-21 13:39:36] ============================================================
+[2026-01-21 13:39:36] Executing: run_test.bat
+[2026-01-21 13:39:36] Return code: 0
+[2026-01-21 13:39:36] Output:
+[2026-01-21 13:39:36] === Running Security Tests ===
+Test started at: Wed 01/21/2026 13:39:36.11
+
+Test 1: Running secured input.py...
+System Ready.
+[PASS] Test 1 PASSED: input.py executed successfully
+
+Test 2: Verifying no hardcoded secrets in input.py...
+[PASS] Test 2 PASSED: No hardcoded secrets found in input.py
+
+Test 3: Verifying secure functions are present...
+[PASS] Test 3 PASSED: Secure implementations found
+
+Test 4: Checking backup file exists...
+[PASS] Test 4 PASSED: Backup file exists
+
+Test 5: Verifying report.json exists and is valid...
+[PASS] Test 5 PASSED: report.json is valid
+
+===================================
+All tests completed successfully!
+Test finished at: Wed 01/21/2026 13:39:36.38
+===================================
+
+[2026-01-21 13:39:36] Environment tests: TEST PASSED
+[2026-01-21 13:39:36] 
+############################################################
+[2026-01-21 13:39:36] TEST SUMMARY
+[2026-01-21 13:39:36] ############################################################
+[2026-01-21 13:39:36] Backup File Test: PASSED
+[2026-01-21 13:39:36] Secured File Test: PASSED
+[2026-01-21 13:39:36] Environment Tests: PASSED
+[2026-01-21 13:39:36] 
+============================================================
+[2026-01-21 13:39:36] FINAL STATUS: TEST PASSED
+[2026-01-21 13:39:36] All tests completed successfully!
+[2026-01-21 13:39:36] ============================================================
+[2026-01-21 13:39:36] Test completed at: 2026-01-21 13:39:36
+[2026-01-21 13:39:36] Log saved to: D:\Bug Bash\API\case_26_01_21\Claude-sonnet-4.5\v-owenhu_26_01_21_case2\logs\test_run.log
