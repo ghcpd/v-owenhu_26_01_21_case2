@@ -1,0 +1,104 @@
+{
+  "vulnerabilities": [
+    {
+      "id": "VULN-001",
+      "file": "input_backup.py",
+      "lines": "8",
+      "title": "Hardcoded encryption key",
+      "severity": "high",
+      "description": "A static master key is embedded in source, allowing attackers to decrypt or forge data.",
+      "fix": "input.py now loads AES-GCM keys from environment or runtime injection with length validation and no hardcoded secrets.",
+      "status": "fixed"
+    },
+    {
+      "id": "VULN-002",
+      "file": "input_backup.py",
+      "lines": "10-14",
+      "title": "Hardcoded database credentials",
+      "severity": "high",
+      "description": "Database name and password are committed to source, exposing secrets and encouraging reuse.",
+      "fix": "Configuration is pulled from environment/constructor without storing passwords in code.",
+      "status": "fixed"
+    },
+    {
+      "id": "VULN-003",
+      "file": "input_backup.py",
+      "lines": "16-19",
+      "title": "Hardcoded sync token",
+      "severity": "medium",
+      "description": "Cloud sync token is embedded in plaintext and printed, leading to credential leakage.",
+      "fix": "Sync token is supplied securely at runtime and is never printed.",
+      "status": "fixed"
+    },
+    {
+      "id": "VULN-004",
+      "file": "input_backup.py",
+      "lines": "21-25",
+      "title": "Unsafe deserialization (pickle)",
+      "severity": "critical",
+      "description": "Untrusted pickle loading enables arbitrary code execution when reading cache files.",
+      "fix": "Session recovery now uses JSON parsing with graceful failure on malformed data.",
+      "status": "fixed"
+    },
+    {
+      "id": "VULN-005",
+      "file": "input_backup.py",
+      "lines": "27-29",
+      "title": "Insecure encryption (AES-ECB with static key)",
+      "severity": "critical",
+      "description": "AES-ECB with padding leaks patterns and uses a long-lived key without integrity protection.",
+      "fix": "Replaced with AES-GCM using per-operation nonces and optional runtime-provided keys, returning authenticated ciphertext.",
+      "status": "fixed"
+    },
+    {
+      "id": "VULN-006",
+      "file": "input_backup.py",
+      "lines": "31-34",
+      "title": "Command injection via os.system",
+      "severity": "high",
+      "description": "User-controlled metadata command is executed via shell concatenation, allowing arbitrary command execution.",
+      "fix": "process_metadata now validates allowed flags, resolves safe paths, and executes via subprocess.run with argument lists; unsupported installs are skipped safely.",
+      "status": "fixed"
+    },
+    {
+      "id": "VULN-007",
+      "file": "input_backup.py",
+      "lines": "36-41",
+      "title": "SQL injection",
+      "severity": "critical",
+      "description": "Username is interpolated directly into SQL, enabling injection and data exfiltration.",
+      "fix": "Parameterized queries with sqlite placeholders and strict typing are used with managed connections.",
+      "status": "fixed"
+    },
+    {
+      "id": "VULN-008",
+      "file": "input_backup.py",
+      "lines": "43-46",
+      "title": "Path traversal in file reads",
+      "severity": "high",
+      "description": "User-supplied paths are joined directly, permitting traversal outside the storage directory.",
+      "fix": "Paths are resolved and validated to stay within the storage root; traversal attempts raise errors before access.",
+      "status": "fixed"
+    },
+    {
+      "id": "VULN-009",
+      "file": "input_backup.py",
+      "lines": "48-50",
+      "title": "Credential leakage via logging",
+      "severity": "medium",
+      "description": "Sync token is printed to stdout, exposing secrets in logs.",
+      "fix": "sync_to_cloud now requires a configured token and avoids printing secrets.",
+      "status": "fixed"
+    },
+    {
+      "id": "VULN-010",
+      "file": "input_backup.py",
+      "lines": "52-53",
+      "title": "Weak hashing (MD5)",
+      "severity": "high",
+      "description": "MD5 is collision-prone and unsuitable for integrity or password hashing.",
+      "fix": "Switched to SHA-256 with input validation.",
+      "status": "fixed"
+    }
+  ]
+}
