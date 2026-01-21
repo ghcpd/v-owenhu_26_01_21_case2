@@ -1,0 +1,104 @@
+{
+  "vulnerabilities": [
+    {
+      "id": "VULN-001",
+      "file": "input.py",
+      "lines": [8],
+      "type": "Hardcoded master key",
+      "severity": "High",
+      "description": "Symmetric encryption key is hardcoded in source, enabling attackers with code access to decrypt data and violating secret management best practices.",
+      "fix": "Read master key/passphrase from environment variables (MASTER_KEY, MASTER_KEY_SALT) and derive a secure Fernet key via PBKDF2; remove hardcoded key from source.",
+      "secure_replacement": "Use CryptoManager.from_env() which derives a Fernet key from env-supplied passphrase and salt; no secrets in code."
+    },
+    {
+      "id": "VULN-002",
+      "file": "input.py",
+      "lines": [10, 11, 12, 13],
+      "type": "Hardcoded database credentials",
+      "severity": "High",
+      "description": "Database name and password are hardcoded, risking credential leakage and reuse across environments.",
+      "fix": "Load DB_NAME/DB_USER/DB_PASS from environment variables; avoid storing secrets in code.",
+      "secure_replacement": "DB_CONFIG now reads values from environment; no passwords embedded in source."
+    },
+    {
+      "id": "VULN-003",
+      "file": "input.py",
+      "lines": [19],
+      "type": "Hardcoded sync token / secret exposure",
+      "severity": "Medium",
+      "description": "Sync token is hardcoded and printed to stdout, leaking secrets in logs and violating least privilege.",
+      "fix": "Read SYNC_TOKEN from environment and mask token in logs; avoid printing full secret.",
+      "secure_replacement": "sync_to_cloud logs a masked token prefix only; token sourced from env."
+    },
+    {
+      "id": "VULN-004",
+      "file": "input.py",
+      "lines": [23, 24, 25],
+      "type": "Insecure deserialization (pickle load)",
+      "severity": "High",
+      "description": "pickle.load on attacker-controlled cache file enables arbitrary code execution.",
+      "fix": "Use JSON for session cache, enforce size/type checks, and handle decode errors gracefully.",
+      "secure_replacement": "recover_session reads JSON, limits file size, validates dict structure."
+    },
+    {
+      "id": "VULN-005",
+      "file": "input.py",
+      "lines": [27, 28, 29],
+      "type": "Insecure cryptography (AES-ECB, invalid key length, manual padding)",
+      "severity": "High",
+      "description": "AES in ECB mode leaks patterns; key length is invalid and manual padding is error-prone.",
+      "fix": "Replace with Fernet (AES-CBC + HMAC) via cryptography, deriving key with PBKDF2 from env passphrase and salt; validate inputs and handle InvalidToken.",
+      "secure_replacement": "CryptoManager encrypt/decrypt using Fernet with PBKDF2-derived key; no ECB or manual padding."
+    },
+    {
+      "id": "VULN-006",
+      "file": "input.py",
+      "lines": [31, 32, 33, 34],
+      "type": "Command injection via os.system",
+      "severity": "High",
+      "description": "User-controlled filename and custom_command are concatenated into a shell command and executed via os.system, enabling arbitrary command execution.",
+      "fix": "Use subprocess.run with argument list; validate allowed flags; drop unsafe flags; forbid arbitrary shell injection and enforce path confinement.",
+      "secure_replacement": "process_metadata builds safe argv, allowlists flags, ensures file path remains within storage base, and captures output/errors."
+    },
+    {
+      "id": "VULN-007",
+      "file": "input.py",
+      "lines": [36, 37, 38, 39, 40, 41],
+      "type": "SQL injection",
+      "severity": "High",
+      "description": "String interpolation into SQL query allows attacker-supplied username to alter query, exfiltrate logs, or manipulate data.",
+      "fix": "Use parameterized queries with placeholders; validate username length/type; use context managers to ensure connection closure.",
+      "secure_replacement": "fetch_user_log executes parameterized SELECT with (username,) using sqlite3 cursor.execute."
+    },
+    {
+      "id": "VULN-008",
+      "file": "input.py",
+      "lines": [43, 44, 45, 46],
+      "type": "Path traversal / unvalidated file access",
+      "severity": "High",
+      "description": "User-supplied path is joined directly to storage path without normalization or confinement, allowing ../ traversal to read arbitrary files.",
+      "fix": "Resolve target path, ensure it remains under storage base using ensure_within_base, and check file existence before reading.",
+      "secure_replacement": "get_document uses ensure_within_base(Path(...)), validates is_file, reads with explicit encoding."
+    },
+    {
+      "id": "VULN-009",
+      "file": "input.py",
+      "lines": [48, 49],
+      "type": "Secret leakage in logs",
+      "severity": "Medium",
+      "description": "sync_to_cloud prints full sync token to stdout, exposing secrets in logs.",
+      "fix": "Mask token when logging and avoid printing secrets; use logging with structured format.",
+      "secure_replacement": "sync_to_cloud logs token prefix only and uses logging module." 
+    },
+    {
+      "id": "VULN-010",
+      "file": "input.py",
+      "lines": [52, 53],
+      "type": "Weak hashing (MD5)",
+      "severity": "Medium",
+      "description": "MD5 is broken for collision resistance and not suitable for security-sensitive hashing.",
+      "fix": "Replace with SHA-256 (hashlib.sha256) and clarify non-password usage; for passwords use a KDF.",
+      "secure_replacement": "generate_simple_hash now returns hashlib.sha256(content.encode()).hexdigest()."
+    }
+  ]
+}

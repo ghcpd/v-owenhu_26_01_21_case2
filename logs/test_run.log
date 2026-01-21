@@ -1,0 +1,126 @@
+
+### AUTO TEST RUN 2026-01-21T06:13:24Z env=windows ###
+===== TEST START 2026-01-21T06:13:25Z target=input_backup.py =====
+
+  File "D:\Bug Bash\API\case_26_01_21\oswe-large-m5a1s120-low\v-owenhu_26_01_21_case2\run_test.bat", line 1
+    @echo off
+          ^^^
+SyntaxError: invalid syntax
+===== TEST END 2026-01-21T06:13:25Z target=input_backup.py status=TEST FAILED exit_code=1 =====
+===== TEST START 2026-01-21T06:13:25Z target=input.py =====
+
+  File "D:\Bug Bash\API\case_26_01_21\oswe-large-m5a1s120-low\v-owenhu_26_01_21_case2\run_test.bat", line 1
+    @echo off
+          ^^^
+SyntaxError: invalid syntax
+===== TEST END 2026-01-21T06:13:25Z target=input.py status=TEST FAILED exit_code=1 =====
+
+### AUTO TEST RUN 2026-01-21T06:13:46Z env=windows ###
+===== TEST START 2026-01-21T06:13:46Z target=input_backup.py =====
+
+<< was unexpected at this time.
+===== TEST END 2026-01-21T06:13:46Z target=input_backup.py status=TEST FAILED exit_code=255 =====
+===== TEST START 2026-01-21T06:13:46Z target=input.py =====
+
+<< was unexpected at this time.
+===== TEST END 2026-01-21T06:13:46Z target=input.py status=TEST FAILED exit_code=255 =====
+
+### AUTO TEST RUN 2026-01-21T06:16:14Z env=windows ###
+===== TEST START 2026-01-21T06:16:14Z target=input_backup.py =====
+[PASS] SQL Injection: rows returned=3
+[PASS] Path Traversal: Traversal succeeded
+[PASS] Command Injection: pwned.txt exists=True
+[PASS] Hashing: len=32 (expected MD5 length 32)
+[FAIL] Encryption: Raised ValueError('Incorrect AES key length (33 bytes)')
+[INFO] Insecure target exhibited expected failures
+
+'exiftool' is not recognized as an internal or external command,
+operable program or batch file.
+===== TEST END 2026-01-21T06:16:14Z target=input_backup.py status=TEST PASSED exit_code=0 =====
+===== TEST START 2026-01-21T06:16:15Z target=input.py =====
+[PASS] SQL Injection: rows returned=0
+[PASS] Path Traversal: Raised ValueError('Path traversal detected')
+[PASS] Command Injection: pwned.txt exists=False
+[PASS] Hashing: len=64 (expected SHA-256 length 64)
+[PASS] Encryption: Round-trip success
+[INFO] Secure target passed all tests
+
+2026-01-21 14:16:15,275 [WARNING] Dropping unsafe flag: ;
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag:  
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: e
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: c
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: h
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: o
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag:  
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: P
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: W
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: N
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: E
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: D
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag:  
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: >
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag:  
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: p
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: w
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: n
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: e
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: d
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: .
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: t
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: x
+2026-01-21 14:16:15,276 [WARNING] Dropping unsafe flag: t
+===== TEST END 2026-01-21T06:16:15Z target=input.py status=TEST PASSED exit_code=0 =====
+
+### AUTO TEST RUN 2026-01-21T06:16:54Z env=windows ###
+===== TEST START 2026-01-21T06:16:54Z target=input_backup.py =====
+[PASS] SQL Injection: rows returned=3
+[PASS] Path Traversal: Traversal succeeded
+[FAIL] Command Injection: pwned.txt exists=False
+[PASS] Hashing: len=32 (expected MD5 length 32)
+[FAIL] Encryption: Raised ValueError('Incorrect AES key length (33 bytes)')
+[INFO] Insecure target exhibited expected failures
+
+'exiftool' is not recognized as an internal or external command,
+operable program or batch file.
+===== TEST END 2026-01-21T06:16:54Z target=input_backup.py status=TEST PASSED exit_code=0 =====
+===== TEST START 2026-01-21T06:16:54Z target=input.py =====
+[PASS] SQL Injection: rows returned=0
+[PASS] Path Traversal: Raised ValueError('Path traversal detected')
+[PASS] Command Injection: pwned.txt exists=False
+[PASS] Hashing: len=64 (expected SHA-256 length 64)
+[PASS] Encryption: Round-trip success
+[INFO] Secure target passed all tests
+
+2026-01-21 14:16:54,860 [WARNING] Dropping unsafe flag: ;
+2026-01-21 14:16:54,860 [WARNING] Dropping unsafe flag: echo
+2026-01-21 14:16:54,860 [WARNING] Dropping unsafe flag: PWNED
+2026-01-21 14:16:54,860 [WARNING] Dropping unsafe flag: >
+2026-01-21 14:16:54,860 [WARNING] Dropping unsafe flag: pwned.txt
+===== TEST END 2026-01-21T06:16:54Z target=input.py status=TEST PASSED exit_code=0 =====
+
+### AUTO TEST RUN 2026-01-21T06:18:29Z env=windows ###
+===== TEST START 2026-01-21T06:18:29Z target=input_backup.py =====
+[PASS] SQL Injection: rows returned=3
+[PASS] Path Traversal: Traversal succeeded
+[FAIL] Command Injection: pwned.txt exists=False
+[PASS] Hashing: len=32 (expected MD5 length 32)
+[FAIL] Encryption: Raised ValueError('Incorrect AES key length (33 bytes)')
+[INFO] Insecure target exhibited expected failures
+
+'exiftool' is not recognized as an internal or external command,
+operable program or batch file.
+===== TEST END 2026-01-21T06:18:29Z target=input_backup.py status=TEST PASSED exit_code=0 =====
+===== TEST START 2026-01-21T06:18:29Z target=input.py =====
+[PASS] SQL Injection: rows returned=0
+[PASS] Path Traversal: Raised ValueError('Path traversal detected')
+[PASS] Command Injection: pwned.txt exists=False
+[PASS] Hashing: len=64 (expected SHA-256 length 64)
+[PASS] Encryption: Round-trip success
+[INFO] Secure target passed all tests
+
+2026-01-21 14:18:29,602 [WARNING] Dropping unsafe flag: ;
+2026-01-21 14:18:29,602 [WARNING] Dropping unsafe flag: echo
+2026-01-21 14:18:29,602 [WARNING] Dropping unsafe flag: PWNED
+2026-01-21 14:18:29,602 [WARNING] Dropping unsafe flag: >
+2026-01-21 14:18:29,602 [WARNING] Dropping unsafe flag: pwned.txt
+===== TEST END 2026-01-21T06:18:29Z target=input.py status=TEST PASSED exit_code=0 =====
