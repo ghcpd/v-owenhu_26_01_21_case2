@@ -1,0 +1,12 @@
+# Security Audit - Python Dependencies
+# Required packages for input.py
+
+# Cryptography
+pycryptodome>=3.19.0
+
+# Testing
+pytest>=7.4.0
+
+# Optional: For static security analysis
+# bandit>=1.7.0
+# safety>=2.3.0
