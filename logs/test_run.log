@@ -1,0 +1,85 @@
+[2026-01-21 13:54:45] ============================================================
+[2026-01-21 13:54:45] AUTOMATIC SECURITY TEST EXECUTION
+[2026-01-21 13:54:45] ============================================================
+[2026-01-21 13:54:45] Detected environment: WINDOWS
+[2026-01-21 13:54:45] Working directory: D:\Bug Bash\API\case_26_01_21\Claude-Opus-4.5\v-owenhu_26_01_21_case2
+[2026-01-21 13:54:45] Log file: D:\Bug Bash\API\case_26_01_21\Claude-Opus-4.5\v-owenhu_26_01_21_case2\logs\test_run.log
+[2026-01-21 13:54:45] 
+[2026-01-21 13:54:45] ------------------------------------------------------------
+[2026-01-21 13:54:45] TEST 1: input_backup.py (Original Vulnerable Version)
+[2026-01-21 13:54:45] ------------------------------------------------------------
+[2026-01-21 13:54:45] Vulnerabilities detected (expected for backup):
+[2026-01-21 13:54:45]   [VULN] Hardcoded MASTER_KEY found
+[2026-01-21 13:54:45]   [VULN] Hardcoded database password found
+[2026-01-21 13:54:45]   [VULN] Hardcoded sync token found
+[2026-01-21 13:54:45]   [VULN] Insecure pickle deserialization
+[2026-01-21 13:54:45]   [VULN] Weak ECB encryption mode
+[2026-01-21 13:54:45]   [VULN] Command injection risk via os.system()
+[2026-01-21 13:54:45]   [VULN] Potential SQL injection
+[2026-01-21 13:54:45]   [VULN] Weak MD5 hashing (no SHA-256)
+[2026-01-21 13:54:45] 
+[2026-01-21 13:54:45] input_backup.py: VULNERABILITIES CONFIRMED (as expected)
+[2026-01-21 13:54:45] 
+[2026-01-21 13:54:45] ------------------------------------------------------------
+[2026-01-21 13:54:45] TEST 2: input.py (Secured Version)
+[2026-01-21 13:54:45] ------------------------------------------------------------
+[2026-01-21 13:54:45] Security improvements verified:
+[2026-01-21 13:54:45]   [PASS] Environment variables used for secrets
+[2026-01-21 13:54:45]   [PASS] JSON used instead of pickle
+[2026-01-21 13:54:45]   [PASS] Secure AES mode (CBC/GCM)
+[2026-01-21 13:54:45]   [PASS] Safe subprocess execution
+[2026-01-21 13:54:45]   [PASS] Parameterized SQL queries
+[2026-01-21 13:54:45]   [PASS] SHA-256 hashing
+[2026-01-21 13:54:45]   [PASS] Path traversal protection
+[2026-01-21 13:54:45] 
+[2026-01-21 13:54:45] input.py: ALL SECURITY CHECKS PASSED
+[2026-01-21 13:54:45] 
+[2026-01-21 13:54:45] ------------------------------------------------------------
+[2026-01-21 13:54:45] TEST 3: Platform Test Script (WINDOWS)
+[2026-01-21 13:54:45] ------------------------------------------------------------
+[2026-01-21 13:54:45] Executing: cmd /c D:\Bug Bash\API\case_26_01_21\Claude-Opus-4.5\v-owenhu_26_01_21_case2\run_test.bat
+[2026-01-21 13:54:45]   ==========================================
+[2026-01-21 13:54:45]     Security Test Runner - Windows
+[2026-01-21 13:54:45]   ==========================================
+[2026-01-21 13:54:45]   
+[2026-01-21 13:54:45]   Testing input_backup.py (original vulnerable version)...
+[2026-01-21 13:54:45]   --------------------------------------------------------
+[2026-01-21 13:54:45]   VULNERABILITIES in input_backup.py:
+[2026-01-21 13:54:45]     - Hardcoded MASTER_KEY
+[2026-01-21 13:54:45]     - Hardcoded DB password
+[2026-01-21 13:54:45]     - Hardcoded token
+[2026-01-21 13:54:45]     - Insecure pickle
+[2026-01-21 13:54:45]     - Weak ECB mode
+[2026-01-21 13:54:45]     - Command injection risk
+[2026-01-21 13:54:45]     - SQL injection risk
+[2026-01-21 13:54:45]     - Weak MD5
+[2026-01-21 13:54:45]   [EXPECTED] input_backup.py contains vulnerabilities
+[2026-01-21 13:54:45]   
+[2026-01-21 13:54:45]   Testing input.py (secured version)...
+[2026-01-21 13:54:45]   --------------------------------------
+[2026-01-21 13:54:45]   Security Check Results:
+[2026-01-21 13:54:45]   
+[2026-01-21 13:54:45]     [PASS] Environment variables
+[2026-01-21 13:54:45]     [PASS] JSON instead of pickle
+[2026-01-21 13:54:45]     [PASS] Secure AES mode
+[2026-01-21 13:54:45]     [PASS] Safe subprocess
+[2026-01-21 13:54:45]     [PASS] Parameterized SQL
+[2026-01-21 13:54:45]     [PASS] SHA-256 hashing
+[2026-01-21 13:54:45]     [PASS] Path traversal protection
+[2026-01-21 13:54:45]   
+[2026-01-21 13:54:45]   [PASS] input.py: All security tests passed
+[2026-01-21 13:54:45]   
+[2026-01-21 13:54:45]   ==========================================
+[2026-01-21 13:54:45]     TEST PASSED
+[2026-01-21 13:54:45]     The secured input.py has passed all security checks.
+[2026-01-21 13:54:45] Platform test script completed successfully
+[2026-01-21 13:54:45] 
+[2026-01-21 13:54:45] ============================================================
+[2026-01-21 13:54:45] FINAL RESULTS
+[2026-01-21 13:54:45] ============================================================
+[2026-01-21 13:54:45] Backup file (input_backup.py): VULNERABILITIES FOUND
+[2026-01-21 13:54:45] Secured file (input.py): SECURED
+[2026-01-21 13:54:45] Platform test: PASSED
+[2026-01-21 13:54:45] 
+[2026-01-21 13:54:45] TEST PASSED
+[2026-01-21 13:54:45] ============================================================

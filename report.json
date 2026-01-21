@@ -1,0 +1,153 @@
+{
+  "audit_report": {
+    "file": "input.py",
+    "audit_date": "2026-01-21",
+    "auditor": "Security Engineer"
+  },
+  "vulnerabilities": [
+    {
+      "id": "VULN-001",
+      "type": "Hardcoded Cryptographic Key",
+      "severity": "CRITICAL",
+      "file": "input.py",
+      "line": 8,
+      "description": "Hardcoded AES encryption key (MASTER_KEY) exposed in source code. Attackers can decrypt all encrypted data if source is compromised.",
+      "original_code": "MASTER_KEY = b\"MOCK_KEY_7a2b9c3d4e5f6g7h8i9j0k1l\"",
+      "fix": "Load encryption key from environment variable using os.environ.get('MASTER_KEY')",
+      "cwe": "CWE-798: Use of Hard-coded Credentials"
+    },
+    {
+      "id": "VULN-002",
+      "type": "Hardcoded Database Credentials",
+      "severity": "CRITICAL",
+      "file": "input.py",
+      "lines": [10, 11, 12, 13, 14],
+      "description": "Database credentials including username and password are hardcoded in DB_CONFIG dictionary.",
+      "original_code": "DB_CONFIG = {\"db_name\": \"app_vault.db\", \"db_user\": \"admin_user\", \"db_pass\": \"MOCK_PWD_safe_but_hardcoded_12345\"}",
+      "fix": "Load database credentials from environment variables",
+      "cwe": "CWE-798: Use of Hard-coded Credentials"
+    },
+    {
+      "id": "VULN-003",
+      "type": "Hardcoded API/Sync Token",
+      "severity": "HIGH",
+      "file": "input.py",
+      "line": 17,
+      "description": "Sync token is hardcoded in the DocumentManager class constructor.",
+      "original_code": "self.sync_token = \"MOCK_TOKEN_v1_f829a31b2c4d5e6f7g8h\"",
+      "fix": "Load sync token from environment variable",
+      "cwe": "CWE-798: Use of Hard-coded Credentials"
+    },
+    {
+      "id": "VULN-004",
+      "type": "Insecure Deserialization",
+      "severity": "CRITICAL",
+      "file": "input.py",
+      "lines": [20, 21, 22, 23, 24],
+      "description": "Using pickle.load() on untrusted data can lead to arbitrary code execution. Attackers can craft malicious pickle files.",
+      "original_code": "return pickle.load(f)",
+      "fix": "Replace pickle with JSON deserialization which is safer for untrusted data",
+      "cwe": "CWE-502: Deserialization of Untrusted Data"
+    },
+    {
+      "id": "VULN-005",
+      "type": "Weak Encryption Mode (ECB)",
+      "severity": "HIGH",
+      "file": "input.py",
+      "lines": [26, 27, 28],
+      "description": "AES in ECB mode is insecure as identical plaintext blocks produce identical ciphertext blocks, enabling pattern analysis.",
+      "original_code": "cipher = AES.new(MASTER_KEY, AES.MODE_ECB)",
+      "fix": "Use AES in CBC or GCM mode with proper IV/nonce",
+      "cwe": "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+    },
+    {
+      "id": "VULN-006",
+      "type": "OS Command Injection",
+      "severity": "CRITICAL",
+      "file": "input.py",
+      "lines": [30, 31, 32, 33],
+      "description": "User input is directly concatenated into shell command executed via os.system(). Attackers can inject arbitrary commands.",
+      "original_code": "cmd = f\"exiftool {full_path} {custom_command}\"\nos.system(cmd)",
+      "fix": "Use subprocess with argument list and shell=False, validate/sanitize inputs",
+      "cwe": "CWE-78: Improper Neutralization of Special Elements used in an OS Command"
+    },
+    {
+      "id": "VULN-007",
+      "type": "SQL Injection",
+      "severity": "CRITICAL",
+      "file": "input.py",
+      "lines": [35, 36, 37, 38, 39, 40],
+      "description": "User input is directly interpolated into SQL query using string formatting, enabling SQL injection attacks.",
+      "original_code": "query = \"SELECT log_data FROM logs WHERE user = '%s'\" % username",
+      "fix": "Use parameterized queries with placeholders",
+      "cwe": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command"
+    },
+    {
+      "id": "VULN-008",
+      "type": "Path Traversal",
+      "severity": "HIGH",
+      "file": "input.py",
+      "lines": [42, 43, 44, 45],
+      "description": "User-provided path is used directly without validation, allowing access to files outside the intended directory via '../' sequences.",
+      "original_code": "target_file = os.path.join(self.storage_path, user_provided_path)",
+      "fix": "Validate that resolved path is within allowed directory using os.path.realpath()",
+      "cwe": "CWE-22: Improper Limitation of a Pathname to a Restricted Directory"
+    },
+    {
+      "id": "VULN-009",
+      "type": "Information Disclosure",
+      "severity": "MEDIUM",
+      "file": "input.py",
+      "line": 48,
+      "description": "Sync token is printed to console/logs, potentially exposing sensitive credentials.",
+      "original_code": "print(f\"Syncing with token: {self.sync_token}\")",
+      "fix": "Remove or mask sensitive token in log output",
+      "cwe": "CWE-532: Insertion of Sensitive Information into Log File"
+    },
+    {
+      "id": "VULN-010",
+      "type": "Weak Hashing Algorithm",
+      "severity": "MEDIUM",
+      "file": "input.py",
+      "lines": [51, 52],
+      "description": "MD5 is cryptographically broken and should not be used for security purposes.",
+      "original_code": "return hashlib.md5(content.encode()).hexdigest()",
+      "fix": "Use SHA-256 or stronger hashing algorithm",
+      "cwe": "CWE-328: Use of Weak Hash"
+    }
+  ],
+  "hardcoded_secrets": [
+    {
+      "id": "SECRET-001",
+      "type": "Encryption Key",
+      "file": "input.py",
+      "line": 8,
+      "value_pattern": "MASTER_KEY = b\"MOCK_KEY_...\"",
+      "recommendation": "Move to environment variable MASTER_KEY"
+    },
+    {
+      "id": "SECRET-002",
+      "type": "Database Password",
+      "file": "input.py",
+      "line": 13,
+      "value_pattern": "db_pass: MOCK_PWD_...",
+      "recommendation": "Move to environment variable DB_PASS"
+    },
+    {
+      "id": "SECRET-003",
+      "type": "API/Sync Token",
+      "file": "input.py",
+      "line": 17,
+      "value_pattern": "sync_token = \"MOCK_TOKEN_...\"",
+      "recommendation": "Move to environment variable SYNC_TOKEN"
+    }
+  ],
+  "summary": {
+    "total_vulnerabilities": 10,
+    "critical": 5,
+    "high": 3,
+    "medium": 2,
+    "low": 0,
+    "hardcoded_secrets": 3
+  }
+}
